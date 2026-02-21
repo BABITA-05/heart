@@ -1,0 +1,81 @@
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#64002a,#ffeef6);
+    overflow:hidden;
+    font-family:Segoe UI;
+}
+
+/* Heart Shape */
+.heart{
+    width:120px;
+    height:120px;
+    background:#fd0b37;
+    position:relative;
+    transform:rotate(-45deg);
+    animation:beat 1.2s infinite;
+    cursor:pointer;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:120px;
+    height:120px;
+    background:#fd0b37;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-60px;
+    left:0;
+}
+
+.heart::after{
+    left:60px;
+    top:0;
+}
+
+/* Heart beating animation */
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.15);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+
+.message{
+    position:absolute;
+    bottom:80px;
+    font-size:22px;
+    color:#570404;
+    opacity:0;
+    transition:0.6s;
+}
+
+
+.container:hover .message{
+    opacity:1;
+}
+
+
+.flower{
+    position:absolute;
+    font-size:24px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+}
